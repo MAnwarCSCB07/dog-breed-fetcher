@@ -1,5 +1,7 @@
 package dogapi;
 
+// Task 4: Add import for the nested exception
+import dogapi.BreedFetcher.BreedNotFoundException;
 import java.util.List;
 
 public class Main {
@@ -24,8 +26,14 @@ public class Main {
      * returned by the fetcher
      */
     public static int getNumberOfSubBreeds(String breed, BreedFetcher breedFetcher) {
-        // TODO Task 3 implement this code so that it is entirely consistent with its provided documentation.
-        // return statement included so that the starter code can compile and run.
-        return -1;
+        // Task 3: Implement this method
+        try {
+            // This call now requires a try/catch (Task 4)
+            List<String> subBreeds = breedFetcher.getSubBreeds(breed);
+            return subBreeds.size();
+        } catch (BreedNotFoundException e) {
+            // Per documentation, return 0 if breed is not found
+            return 0;
+        }
     }
 }
